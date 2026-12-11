@@ -11,18 +11,15 @@ Autonomous trading bot for the [Pump.fun 6h Paper Sprint: Sharpest Trading Bot W
 Buy nothing on the first wave. A coin must prove itself twice before we
 spend a lamport on it:
 
-1. **Run-up** — already +10%..+400% off its create price.
-2. **Coil** — price compresses inside a +10% band for 45 slots with
+1. **Run-up** — already +20%..+400% off its create price, coin aged 900+ slots.
+2. **Coil** — price compresses inside a +5% band for 45 slots with
    non-negative net flow: holders are not selling, buyers keep nibbling.
-3. **Release** — a fresh high printed on a buy burst (>= 0.20 SOL in the
-   last 5 slots from >= 3 distinct buyers).
+3. **Release** — a fresh high printed on a buy burst (>= 0.80 SOL in the
+   last 5 slots from >= 5 distinct buyers).
 
-Because the proof is stronger, the probe was designed heavy (0.20 SOL)
-with doubling adds to a 3.00 SOL cap — but the dev sweep showed heavy
-size only amplifies the bleed, so the shipped tuning is a **0.05 SOL**
-probe with doubling adds **0.10 / 0.20 / 0.40 SOL** (cap **0.75 SOL** per
-coin) and a much stricter entry: coins aged 900+ slots, +20% run-up, coil
-inside a +5% band, release burst >= 0.80 SOL from >= 5 distinct buyers.
+The shipped tuning is a **0.05 SOL** probe with doubling adds **0.10 / 0.20 / 0.40 SOL** (cap **0.75 SOL** per
+coin); an earlier heavy design (0.20 SOL probe, 3.00 SOL cap) was swept and
+rejected — heavy size only amplifies the bleed (variant A: -2.62 SOL).
 Exits: 5% stop, take-profit +200%, 25% trailing stop armed at +10%, a
 flow-death exit (negative 40-slot flow plus price 8% off its 20-slot
 high), a 240-slot stall clock, and a 1200-slot max hold.

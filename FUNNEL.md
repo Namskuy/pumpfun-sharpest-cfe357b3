@@ -1,15 +1,18 @@
 # FUNNEL.md — Pump.fun 6h Paper Sprint: Sharpest Trading Bot Wins
 
-## Strategy — Coil & Release Re-Ignition
+## Strategy — Coil & Release Re-Ignition (SHIPPED tuning, variant O)
 
-Buy nothing on the first wave. Entry needs run-up (+10%..+400% off create),
-then a COIL (price inside a +10% band for 45 slots, non-negative flow,
-holders not selling), then a RELEASE (fresh high on a >= 0.20 SOL burst
-from >= 3 distinct buyers in the last 5 slots). Heavy 0.20 SOL probe,
-doubling adds 0.40 / 0.80 / 1.60 at +15% / +35% / +70%, cap 3.00 SOL/coin,
-max 3 main positions. No fixed take-profit: 20% stop, 30% trail armed +25%,
-flow-death exit (negative 40-slot flow + price 8% off 20-slot high),
-240-slot stall clock, 1200-slot max hold, dump exit.
+Buy nothing on the first wave. Entry needs run-up (+20%..+400% off create,
+coins aged 900+ slots), then a COIL (price inside a +5% band for 45 slots,
+non-negative flow, holders not selling), then a RELEASE (fresh high on a
+>= 0.80 SOL burst from >= 5 distinct buyers in the last 5 slots). Probe
+0.05 SOL, doubling adds 0.10 / 0.20 / 0.40 at +15% / +35% / +70%, cap 0.75
+SOL/coin, max 3 main positions. Exits: 5% stop, take-profit +200%, 25%
+trailing stop armed at +10%, flow-death exit (negative 40-slot flow +
+price 8% off 20-slot high), 240-slot stall clock, 1200-slot max hold,
+dump exit. (An earlier heavy design — 0.20 probe, 3.00 cap, +10% coil,
+0.20 burst, 20% stop — was swept as variant A and rejected at -2.62 SOL;
+the shipped tuning is the strict small-size variant O.)
 
 ## ONE original twist
 
@@ -20,12 +23,15 @@ flow-death exit (flow + price jointly confirming the crowd is leaving).
 
 ## Dimension where this beats v3 / the ladder
 
-ENTRY QUALITY + CONVICTION. v3 and the ladder entered the first/second wave
-with a 0.03 SOL probe and paid for false starts (win rates 15.6% / 7.5%).
-This bot enters only after coil + release with a 0.20 SOL probe (6.7x) and
-doubles into strength to a 3.00 SOL cap (4x v3). A caught runner pays ~4x
-v3's maximum per-coin stake; the false-start rate should fall because each
-entry carries two proofs instead of one.
+ENTRY QUALITY / BLEED CONTROL. v3 and the ladder entered the first/second
+wave with a 0.03 SOL probe and paid for false starts (win rates 15.6% /
+7.5%). This bot enters only after coil + release — two proofs instead of
+one — and the sweep showed the strict small-size tuning is what stops the
+bleed: at the same 0.75 SOL cap, dev loss is 8.3x smaller than the ladder's
+(-0.088 vs -0.73 SOL) with 7.9x less drawdown (0.94% vs 7.39%), and fees
+dominate the remaining loss (0.080 of the 0.088 SOL). Honest caveat: still
+dev-negative and worse than v3's -0.021; the final is a fresh draw, and
+the dimension won here is bleed control + entry quality, not dev PnL.
 
 ## No Antigravity verdict (honest)
 
@@ -42,7 +48,9 @@ size). No Gemini browser / GLM / Dahl used (retired).
   round trips, win rate 9.8%, max DD 0.94%, guardrails met (41 coins >= 20,
   DD <= 50%), action log
   99ba963d7fd60a1ec332f8ec5f94aa64e3c4b44112cfbdc108b897fe1673a3e0,
-  result_sha256 0f8939239456c6ce3c10d497b7c692fa89b2584380c581c89fc88d72b1177fe4.
+  result_sha256 93d3d5fcab4d48cacf3ec0f23f6b73646e298e5d95f920326d0191319f3f1bab
+  (reproduced on HEAD by the parent twice and by the independent Verifier;
+  the Builder's earlier hash was from graded commit 841e5c6).
   Fees 0.058 SOL curve + 0.022 SOL tx; at 2x fees -0.167 SOL. Top 3 coins
   made 96% of the gains; without them -0.09 SOL. L1 regrade reproduced byte
   for byte. (Node on this VM is v24.22.1; the server grades on Node
