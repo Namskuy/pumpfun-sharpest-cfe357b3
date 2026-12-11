@@ -47,10 +47,11 @@ size). No Gemini browser / GLM / Dahl used (retired).
   interval -0.132410155 .. -0.050805378 SOL), 206 fills, 41 coins, 102
   round trips, win rate 9.8%, max DD 0.94%, guardrails met (41 coins >= 20,
   DD <= 50%), action log
-  99ba963d7fd60a1ec332f8ec5f94aa64e3c4b44112cfbdc108b897fe1673a3e0,
-  result_sha256 93d3d5fcab4d48cacf3ec0f23f6b73646e298e5d95f920326d0191319f3f1bab
-  (reproduced on HEAD by the parent twice and by the independent Verifier;
-  the Builder's earlier hash was from graded commit 841e5c6).
+  99ba963d7fd60a1ec332f8ec5f94aa64e3c4b44112cfbdc108b897fe1673a3e0
+  (reproduced byte-for-byte by the parent and the independent Verifier on
+  the graded code). result_sha256 is provenance-dependent (commit + Node)
+  and differs per run — the score-determining values are net PnL and the
+  action log above, both identical across runs.
   Fees 0.058 SOL curve + 0.022 SOL tx; at 2x fees -0.167 SOL. Top 3 coins
   made 96% of the gains; without them -0.09 SOL. L1 regrade reproduced byte
   for byte. (Node on this VM is v24.22.1; the server grades on Node
