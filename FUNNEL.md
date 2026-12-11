@@ -72,7 +72,13 @@ size). No Gemini browser / GLM / Dahl used (retired).
   because bigger size never helped on dev (A/C/I/L all worse than their
   small-size twins) — size amplifies the bleed when the entry is not
   selective enough.
-- Stress 20: _to be filled after grading_
+- Stress 20: median -0.12, p10 -0.16, p90 -0.07 SOL; 19 of 20 copies lost
+  money; dev score above 16 of 20. The spread is NARROW — the bot is
+  consistently slightly negative on every rebuilt window, not dependent on
+  one window's coins. Honest read: no upside tail is visible in the stress
+  copies (even p90 is -0.07). The final is a fresh 6h draw on different
+  coins; this entry's only path to a prize is catching a runner there that
+  the dev window never offered.
 
 ## Honest framing
 
